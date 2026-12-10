@@ -1,5 +1,22 @@
 use crate::prelude::*;
 
+// RESERVED KEY KINDS: ML-DSA (post-quantum), NOT YET SUPPORTED BY SARGON
+//
+// The following values are reserved for ML-DSA (FIPS 204) transaction signing keys. They follow the
+// same convention as the key kinds of `CAP26KeyKind` (the value is the ASCII sum of the name) and are
+// already used by the Radix Babylon Ledger app (v0.9.0, ML-DSA-44 support, pending merge in
+// https://github.com/radixdlt/babylon-ledger-app):
+//
+//   1552 = ASCII sum of "ML_DSA_44_TX_SIGNING"  (ML-DSA-44 transaction signing)
+//   1555 = ASCII sum of "ML_DSA_65_TX_SIGNING"  (ML-DSA-65 transaction signing, reserved)
+//
+// Path: m/44'/1022'/<network>'/<entity>'/1552'/<index>' (entity 525' account or 618' identity).
+//
+// Do NOT add them to `CAP26KeyKind` until Sargon supports ML-DSA keys. On an ML-DSA path the SLIP-10
+// Ed25519 private key is the ML-DSA key generation seed (xi), so an ML-DSA path must never be used to
+// derive an Ed25519 or Secp256k1 key or address: exposing that Ed25519 public key would expose xi to a
+// quantum attacker. Details: doc/ML_DSA_44.md in the Ledger app repository.
+
 #[derive(
     Serialize_repr,
     Deserialize_repr,
